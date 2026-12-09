@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080a14" />
+  <title>Alis AI — Achou a oferta. A Alis montou. Você divulgou.</title>
+  <style>
+    :root { --bg:#080a14; --bg-card:#111526; --bg-card-2:#171c33; --border:#232946; --text:#f8fafc; --muted:#8f96b3; --purple:#7c3aed; --purple-soft:#a78bfa; --teal:#2dd4bf; --teal-bg:rgba(45,212,191,.14); --warn:#fbbf24; --warn-bg:rgba(251,191,36,.14); --ok:#34d399; --ok-bg:rgba(52,211,153,.14); --err:#f87171; --err-bg:rgba(248,113,113,.14); --radius:18px; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--text); background-color:var(--bg); background-image:radial-gradient(circle at 50% 0%,rgba(124,58,237,.18),transparent 44%),radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px); background-size:100% 100%,22px 22px; min-height:100vh; }
+    .app-frame { max-width:520px; margin:0 auto; min-height:100vh; padding-bottom:94px; }
+    .topbar { position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; background:rgba(8,10,20,.9); backdrop-filter:blur(14px); }
+    .top-user { display:flex; align-items:center; gap:11px; min-width:0; cursor:pointer; }
+    .top-avatar { width:40px; height:40px; flex-shrink:0; display:grid; place-items:center; overflow:hidden; }
+    .top-avatar img { width:100%; height:100%; object-fit:contain; display:block; }
+    .top-hello { font-size:16px; font-weight:800; line-height:1.15; }
+    .top-sub { font-size:12px; color:var(--muted); }
+    .credits-pill { border:none; cursor:pointer; display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:999px; background:linear-gradient(135deg,#9333ea,#6d28d9); color:#fff; font-size:14px; font-weight:800; box-shadow:0 6px 22px rgba(124,58,237,.45); }
+    .screen-pad { padding:4px 16px 18px; }
+    .view { display:none; } .view.active { display:block; }
+    .hero { text-align:center; padding:10px 8px 18px; }
+    .hero-mascot { width:184px; height:184px; margin:0 auto 10px; display:grid; place-items:center; }
+    .hero-mascot img { width:100%; height:100%; object-fit:contain; display:block; filter:drop-shadow(0 16px 28px rgba(124,58,237,.25)); }
+    .mascot-fallback { padding:10px; border-radius:14px; border:1px dashed var(--border); background:var(--bg-card); font-size:11px; color:var(--muted); text-align:center; }
+    .hero h1 { margin:0 0 8px; font-size:24px; font-weight:800; }
+    .hero p { margin:0 auto; max-width:340px; font-size:14px; color:var(--muted); line-height:1.45; }
+    .hero-tagline { margin-top:8px; font-size:12px; font-weight:600; color:var(--teal); }
+    .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:16px; margin-bottom:14px; }
+    .cta-card { background:linear-gradient(180deg,#14182c,#0f1324); border:1px solid var(--border); border-radius:20px; padding:18px; margin-bottom:16px; }
+    .cta-head { display:flex; align-items:flex-start; gap:14px; margin-bottom:16px; }
+    .icon-circle { width:44px; height:44px; border-radius:14px; display:grid; place-items:center; flex-shrink:0; }
+    .icon-circle.teal { background:var(--teal-bg); color:var(--teal); }
+    .icon-circle.purple { background:rgba(139,92,246,.16); color:var(--purple-soft); }
+    .icon-circle.warn { background:var(--warn-bg); color:var(--warn); }
+    .icon-circle.muted { background:rgba(143,150,179,.12); color:var(--muted); }
+    .cta-head h2 { margin:0 0 4px; font-size:17px; font-weight:800; }
+    .cta-head p { margin:0; font-size:13px; color:var(--muted); line-height:1.45; }
+    .btn-primary-full { width:100%; border:none; border-radius:14px; padding:14px 18px; font-size:15px; font-weight:800; color:#fff; cursor:pointer; background:linear-gradient(90deg,#7c3aed,#9333ea); box-shadow:0 8px 24px rgba(124,58,237,.35); }
+    .grid-2x2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:20px; }
+    .tile-btn { text-align:left; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:16px; color:var(--text); cursor:pointer; display:flex; flex-direction:column; gap:12px; }
+    .tile-btn strong { display:block; font-size:15px; font-weight:700; margin-bottom:3px; }
+    .tile-btn span { display:block; font-size:12px; color:var(--muted); }
+    .sec-row { display:flex; align-items:center; justify-content:space-between; margin:18px 2px 10px; }
+    .sec-row h3 { margin:0; font-size:16px; font-weight:800; }
+    .link-btn { background:none; border:none; color:var(--purple-soft); font-size:13px; font-weight:700; cursor:pointer; }
+    .list-group { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-bottom:14px; }
+    .list-row { width:100%; border:none; background:transparent; color:var(--text); text-align:left; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; border-bottom:1px solid rgba(35,41,70,.7); }
+    .list-row:last-child { border-bottom:none; }
+    .list-row-left { display:flex; align-items:center; gap:12px; min-width:0; }
+    .list-row strong { display:block; font-size:14px; font-weight:700; }
+    .list-row small { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+    .chevron { color:var(--muted); font-size:16px; }
+    .mascot-inline { display:flex; align-items:center; gap:12px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:12px 14px; margin-bottom:14px; }
+    .mascot-inline-img { width:60px; height:60px; flex-shrink:0; display:grid; place-items:center; }
+    .mascot-inline-img img { width:100%; height:100%; object-fit:contain; display:block; }
+    .mascot-inline strong { display:block; font-size:14px; margin-bottom:2px; }
+    .mascot-inline span { font-size:12px; color:var(--muted); line-height:1.4; display:block; }
+    label { display:block; font-size:12px; font-weight:600; color:#cbd5e1; margin:12px 0 6px; }
+    input[type="text"], input[type="url"], input[type="datetime-local"], select, textarea { width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--border); background:#0b0e1c; color:var(--text); font-size:14px; font-family:inherit; outline:none; }
+    textarea { min-height:82px; resize:vertical; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .btn { border:1px solid transparent; border-radius:12px; padding:10px 14px; font-size:13px; font-weight:700; cursor:pointer; color:#fff; background:linear-gradient(135deg,var(--purple),#6d28d9); display:inline-flex; align-items:center; gap:6px; text-decoration:none; }
+    .btn.secondary { background:var(--bg-card-2); border-color:var(--border); color:var(--text); }
+    .btn.teal { background:#0f766e; }
+    .btn:disabled { opacity:.5; cursor:not-allowed; }
+    .badge { display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(139,92,246,.16); color:#ddd6fe; }
+    .badge.warn { background:var(--warn-bg); color:#fde68a; }
+    .badge.ok { background:var(--ok-bg); color:#a7f3d0; }
+    .alert { margin-top:12px; padding:11px 12px; border-radius:12px; font-size:12.5px; line-height:1.45; border:1px solid var(--border); background:#0c1020; color:#cbd5e1; white-space:pre-wrap; word-break:break-word; }
+    .alert.warn { border-color:rgba(251,191,36,.35); background:rgba(251,191,36,.08); color:#fef3c7; }
+    .alert.ok { border-color:rgba(52,211,153,.35); background:rgba(52,211,153,.08); color:#d1fae5; }
+    .alert.err { border-color:rgba(248,113,113,.35); background:rgba(248,113,113,.08); color:#fee2e2; }
+    .pills-bar { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px; }
+    .pill-tab { white-space:nowrap; border:1px solid var(--border); background:var(--bg-card); color:var(--muted); padding:8px 13px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; }
+    .pill-tab.active { border-color:var(--purple-soft); background:rgba(124,58,237,.22); color:#fff; }
+    .subpanel, .step-pane { display:none; } .subpanel.active, .step-pane.active { display:block; }
+    .thumbs { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .thumb-item { width:72px; height:72px; border-radius:10px; border:1px solid var(--border); background:#0b0e1c; overflow:hidden; }
+    .thumb-item img { width:100%; height:100%; object-fit:contain; display:block; }
+    .check-row { display:flex; align-items:flex-start; gap:9px; margin-top:10px; font-size:12.5px; color:#cbd5e1; cursor:pointer; }
+    .preview-box { border:1px dashed rgba(167,139,250,.45); border-radius:14px; padding:14px; background:#0b0e1c; margin-top:10px; }
+    .bottom-nav { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:520px; background:rgba(13,16,32,.96); backdrop-filter:blur(14px); border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(5,1fr); padding:8px 4px calc(8px + env(safe-area-inset-bottom)); z-index:40; }
+    .bnav-btn { border:none; background:transparent; color:var(--muted); display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; font-weight:600; cursor:pointer; padding:4px 2px; }
+    .bnav-btn.active { color:var(--purple-soft); }
+    .chat-fab { position:fixed; right:16px; bottom:78px; z-index:45; border:none; border-radius:999px; padding:11px 16px; background:linear-gradient(135deg,#7c3aed,#0f766e); color:#fff; font-weight:800; font-size:13px; box-shadow:0 10px 26px rgba(0,0,0,.45); cursor:pointer; }
+    .chat-drawer { position:fixed; right:14px; bottom:128px; width:min(92vw,370px); z-index:50; background:var(--bg-card); border:1px solid var(--purple-soft); border-radius:20px; overflow:hidden; box-shadow:0 20px 44px rgba(0,0,0,.65); display:none; flex-direction:column; }
+    .chat-drawer.open { display:flex; }
+    .chat-head { padding:12px 14px; background:linear-gradient(90deg,#6d28d9,#7c3aed); display:flex; align-items:center; justify-content:space-between; font-weight:800; font-size:14px; }
+    .chat-msgs { max-height:280px; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:8px; background:#0b0e1c; }
+    .cmsg { max-width:86%; padding:9px 12px; border-radius:12px; font-size:13px; line-height:1.45; white-space:pre-wrap; }
+    .cmsg.user { align-self:flex-end; background:var(--purple); color:#fff; }
+    .cmsg.bot { align-self:flex-start; background:var(--bg-card-2); border:1px solid var(--border); color:var(--text); }
+    .chat-form { display:flex; gap:8px; padding:10px; border-top:1px solid var(--border); background:var(--bg-card); }
+    .chat-form input { flex:1; padding:9px 11px; }
+  </style>
+</head>
+<body>
+  <div class="app-frame">
+    <header class="topbar">
+      <div class="top-user" id="btnTopHome">
+        <div class="top-avatar" id="topAvatarBox"></div>
+        <div><div class="top-hello" id="topHelloTitle">Olá!</div><div class="top-sub">O que vamos criar hoje?</div></div>
+      </div>
+      <button class="credits-pill" id="btnCreditsPill"><span>🪙</span><span id="topCreditsVal">200</span></button>
+    </header>
+
+    <main class="screen-pad">
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="hero-mascot" id="heroMascotBox"></div>
+          <h1>Oi! Eu sou a Alis.</h1>
+          <p>Sua assistente completa para criar conteúdos, organizar ofertas e divulgar como afiliado.</p>
+          <div class="hero-tagline">Achou a oferta. A Alis montou. Você divulgou.</div>
+        </div>
+
+        <div class="cta-card">
+          <div class="cta-head">
+            <div class="icon-circle teal">🪙</div>
+            <div><h2>Comece agora</h2><p>Ative o teste grátis de 200 créditos ou registre seu pedido de plano, sem cobrança automática.</p></div>
+          </div>
+          <button class="btn-primary-full" id="btnStartNow">Comece agora</button>
+        </div>
+
+        <div class="grid-2x2">
+          <button class="tile-btn" data-nav="generate"><div class="icon-circle purple">🎬</div><div><strong>Criar conteúdo</strong><span>Roteiro, imagem e vídeo</span></div></button>
+          <button class="tile-btn" data-nav="account"><div class="icon-circle purple">👤</div><div><strong>Gerenciar conta</strong><span>Afiliado e perfil</span></div></button>
+          <button class="tile-btn" data-nav="groups"><div class="icon-circle purple">👥</div><div><strong>Publicar nos grupos</strong><span>Com autorização</span></div></button>
+          <button class="tile-btn" data-nav="results"><div class="icon-circle purple">📊</div><div><strong>Ver resultados</strong><span>Só dados reais</span></div></button>
+        </div>
+
+        <div class="list-group">
+          <button class="list-row" data-nav="opportunities">
+            <div class="list-row-left"><div class="icon-circle teal" style="width:36px;height:36px;border-radius:10px;">📈</div><div><strong>Produtos em alta / Oportunidades</strong><small>Shopee, Mercado Livre e TikTok Shop</small></div></div>
+            <span class="chevron">&rsaquo;</span>
+          </button>
+        </div>
+
+        <div class="sec-row"><h3>Serviços e contas</h3><button class="link-btn" data-nav="account" data-sub="apis">Ver todos &rsaquo;</button></div>
+        <div class="list-group" id="homeServicesList"></div>
+
+        <div class="list-group">
+          <button class="list-row" data-nav="account" data-sub="providers">
+            <div class="list-row-left"><div class="icon-circle warn" style="border-radius:12px;">🛡️</div><div><strong>Pendências de configuração</strong><small>Imagem, vídeo, marketplaces, grupos e checkout.</small></div></div>
+            <span class="chevron">&rsaquo;</span>
+          </button>
+        </div>
+
+        <div class="list-group">
+          <button class="list-row" data-nav="library">
+            <div class="list-row-left"><div class="top-avatar" id="summaryMascotBox" style="width:42px;height:42px;"></div><div><strong id="homeCounterTitle">Você tem 0 conteúdos e 0 grupos</strong><small>Entre na sua conta para salvar tudo na nuvem.</small></div></div>
+            <span class="chevron">&rsaquo;</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="view" id="view-generate">
+        <div class="mascot-inline" id="genMascotBanner"></div>
+        <div class="pills-bar" id="genStepper">
+          <button class="pill-tab active" data-step="1">1. Link/Imagens</button>
+          <button class="pill-tab" data-step="2">2. Produto &amp; Regras</button>
+          <button class="pill-tab" data-step="3">3. Modelo &amp; Áudio</button>
+          <button class="pill-tab" data-step="4">4. Roteiro &amp; Prévia</button>
+          <button class="pill-tab" data-step="5">5. Vídeo</button>
+        </div>
+        <div class="card step-pane active" id="gstep-1">
+          <strong>1. Link ou 1 a 5 imagens do produto</strong>
+          <label for="prodStore">Loja</label><select id="prodStore"><option value="shopee">Shopee</option><option value="mercadolivre">Mercado Livre</option><option value="tiktokshop">TikTok Shop</option></select>
+          <label for="prodLink">Link do produto / afiliado</label><input type="url" id="prodLink" placeholder="Cole o link oficial..." />
+          <label for="prodFiles">Ou envie de 1 a 5 imagens reais</label><input type="file" id="prodFiles" accept="image/*" multiple />
+          <div class="thumbs" id="prodThumbs"></div>
+          <div class="btn-row"><button class="btn" id="btnNext1">Revisar produto &rsaquo;</button></div>
+          <div class="alert warn" id="msgStep1">O produto original nunca é alterado.</div>
+        </div>
+        <div class="card step-pane" id="gstep-2">
+          <strong>2. Revisão fiel &amp; Segurança</strong>
+          <label for="pName">Nome do produto *</label><input type="text" id="pName" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div><label for="pBrand">Marca</label><input type="text" id="pBrand" /></div>
+            <div><label for="pModel">Modelo</label><input type="text" id="pModel" /></div>
+            <div><label for="pColor">Cor</label><input type="text" id="pColor" /></div>
+            <div><label for="pSize">Tamanho</label><input type="text" id="pSize" /></div>
+            <div><label for="pPrice">Preço</label><input type="text" id="pPrice" /></div>
+            <div><label for="pDiscount">Desconto</label><input type="text" id="pDiscount" /></div>
+          </div>
+          <label for="pFeat">Características reais</label><textarea id="pFeat"></textarea>
+          <label for="secCat">Categoria</label><select id="secCat"><option value="geral">Geral</option><option value="infantil">Infantil</option><option value="lingerie">Lingerie / Biquíni</option><option value="adulto">Adulto</option><option value="restrito">Bebidas / Apostas</option></select>
+          <label for="secPerson">Quem aparece</label><select id="secPerson"><option value="somente_produto">Somente o produto</option><option value="maos_adulto">Mãos / Cuidador adulto</option><option value="modelo_adulto">Modelo adulto</option><option value="manequim">Manequim adulto</option><option value="crianca">Criança (só infantil autorizado)</option></select>
+          <label class="check-row"><input type="checkbox" id="secConfirmData" /><span>Confirmo fidelidade ao anúncio e autorização de imagem.</span></label>
+          <div class="alert" id="safetyBox">Validação de segurança ativa.</div>
+          <div class="btn-row"><button class="btn secondary" data-gostep="1">Voltar</button><button class="btn" id="btnNext2">Modelo &amp; Áudio &rsaquo;</button></div>
+        </div>
+        <div class="card step-pane" id="gstep-3">
+          <strong>3. Modelo, Formato, Voz &amp; Música</strong>
+          <label for="vModel">Modelo</label><select id="vModel"><option value="somente_produto">Somente produto</option><option value="ugc">UGC simulado</option><option value="pov">POV</option><option value="demonstracao">Demonstração</option><option value="review">Review comercial</option><option value="achadinho">Achadinho / Oferta</option><option value="unboxing">Unboxing simulado</option></select>
+          <label for="vFormat">Formato</label><select id="vFormat"><option value="9:16">9:16 (Vertical)</option><option value="4:5">4:5 (Feed)</option><option value="1:1">1:1 (Quadrado)</option><option value="16:9">16:9 (Horizontal)</option></select>
+          <label for="vDuration">Duração</label><select id="vDuration"><option value="15">15s</option><option value="30" selected>30s</option><option value="60">60s</option></select>
+          <label for="vVoice">Voz</label><select id="vVoice"><option value="alis">Voz da Alis</option><option value="licenciada">Voz licenciada</option><option value="clonada">Minha voz clonada</option><option value="sem_voz">Sem voz</option></select>
+          <label for="vMusic">Música</label><select id="vMusic"><option value="sem_musica">Sem música</option><option value="biblioteca">Biblioteca licenciada</option><option value="plataforma">Autorizada na plataforma</option><option value="depois">Adicionar depois na plataforma</option><option value="nao_confirmado">Áudio externo sem licença</option></select>
+          <div class="alert" id="audioBox">Selecione áudio com direitos confirmados.</div>
+          <div class="btn-row"><button class="btn secondary" data-gostep="2">Voltar</button><button class="btn" id="btnGenScriptAi">Gerar Roteiro com IA (Gemini)</button><button class="btn secondary" id="btnNext3">Avançar sem IA &rsaquo;</button></div>
+        </div>
+        <div class="card step-pane" id="gstep-4">
+          <strong>4. Roteiro Editável &amp; Prévia</strong>
+          <label for="sCover">Texto na capa</label><input type="text" id="sCover" />
+          <label for="sScript">Roteiro</label><textarea id="sScript" style="min-height:110px;"></textarea>
+          <label for="sCaption">Legenda + CTA + até 3 hashtags</label><textarea id="sCaption"></textarea>
+          <div class="preview-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Prévia</strong><span class="badge warn" id="prevBadge">Demonstração</span></div>
+            <div id="prevInfo" class="alert" style="margin-top:8px;"></div>
+            <div id="prevImgWrap" style="margin-top:8px;"></div>
+            <div class="btn-row"><button class="btn secondary" id="btnGenCoverImg">Gerar Capa IA</button><button class="btn secondary" id="btnSaveLib">Salvar na Biblioteca</button><button class="btn" id="btnApprovePrev">Próximo &rsaquo;</button></div>
+          </div>
+        </div>
+        <div class="card step-pane" id="gstep-5">
+          <strong>5. Geração de Vídeo</strong>
+          <div class="alert warn">Use o roteiro acima no Google Flow oficial para gerar o vídeo manualmente enquanto não houver API paga de vídeo:</div>
+          <div class="btn-row"><a class="btn teal" href="https://flow.google/" target="_blank" rel="noopener noreferrer">Abrir Google Flow Oficial</a><button class="btn secondary" data-gostep="4">Voltar</button></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-library">
+        <div class="sec-row" style="margin-top:0;"><h3>Biblioteca de Conteúdos</h3><button class="link-btn" data-nav="generate">+ Novo</button></div>
+        <div class="list-group" id="libraryList"></div>
+      </section>
+
+      <section class="view" id="view-groups">
+        <div class="pills-bar" id="grpTabs"><button class="pill-tab active" data-tab="social">Redes Sociais</button><button class="pill-tab" data-tab="achadinhos">Grupos</button><button class="pill-tab" data-tab="auto">Respostas Auto</button></div>
+        <div class="card subpanel active" id="gtab-social">
+          <strong>Redes Sociais <span class="badge warn">Rascunho</span></strong>
+          <label for="socNet">Rede</label><select id="socNet"><option>Instagram</option><option>Facebook</option><option>TikTok</option></select>
+          <label for="socKind">Formato</label><select id="socKind"><option>Story</option><option>Feed</option><option>Carrossel</option><option>Reel</option></select>
+          <label for="socText">Legenda, CTA e hashtags</label><textarea id="socText"></textarea>
+          <label class="check-row"><input type="checkbox" id="socAck" /><span>Confirmo rascunho (não publica sozinho).</span></label>
+          <div class="btn-row"><button class="btn" id="btnSaveSoc">Salvar Rascunho</button></div>
+          <div class="alert warn" id="socMsg">Publicação real aguarda OAuth oficial.</div>
+        </div>
+        <div class="card subpanel" id="gtab-achadinhos">
+          <strong>Grupos (WhatsApp / Telegram)</strong>
+          <label for="gChan">Canal</label><select id="gChan"><option>WhatsApp Business</option><option>Telegram Bot</option></select>
+          <label for="gName">Nome do grupo</label><input type="text" id="gName" />
+          <label for="gLink">ID ou link</label><input type="text" id="gLink" />
+          <div class="btn-row"><button class="btn" id="btnAddGrp">Cadastrar Grupo</button></div>
+          <div class="list-group" id="grpSavedList" style="margin-top:12px;"></div>
+        </div>
+        <div class="card subpanel" id="gtab-auto">
+          <strong>Respostas Automáticas</strong>
+          <label for="arMsg">Boas-vindas / FAQ</label><textarea id="arMsg"></textarea>
+          <label for="arKeys">Palavras-chave</label><input type="text" id="arKeys" />
+          <div class="btn-row"><button class="btn" id="btnSaveAr">Salvar Regra</button></div>
+          <div class="alert warn" id="arMsgOut">Sem disparo sem API oficial autorizada.</div>
+        </div>
+      </section>
+
+      <section class="view" id="view-results">
+        <div class="sec-row" style="margin-top:0;"><h3>Resultados Reais</h3><button class="link-btn" data-nav="opportunities">Oportunidades &rsaquo;</button></div>
+        <div class="card"><strong>Métricas Oficiais <span class="badge warn">Pendente</span></strong><div class="alert warn">Conecte suas contas oficiais para ver métricas reais.</div></div>
+      </section>
+
+      <section class="view" id="view-opportunities">
+        <div class="sec-row" style="margin-top:0;"><h3>Produtos em Alta</h3><button class="link-btn" data-nav="home">&lsaquo; Voltar</button></div>
+        <div class="card">
+          <div class="alert warn">Tendências pendentes de integração oficial. Cadastre manualmente:</div>
+          <label for="oppName">Produto</label><input type="text" id="oppName" />
+          <label for="oppUrl">Link de afiliado</label><input type="url" id="oppUrl" />
+          <div class="btn-row"><button class="btn teal" id="btnAddOpp">Salvar oferta</button></div>
+          <div class="list-group" id="oppList" style="margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-account">
+        <div class="pills-bar" id="accTabs"><button class="pill-tab active" data-tab="apis">Conta &amp; APIs</button><button class="pill-tab" data-tab="providers">Provedores IA</button><button class="pill-tab" data-tab="plans">Planos &amp; Mercado Pago</button></div>
+        <div class="subpanel active" id="atab-apis">
+          <div class="card">
+            <strong id="accUserTitle">Você ainda não entrou</strong>
+            <p style="font-size:12.5px;color:var(--muted);margin:6px 0;" id="accUserDesc">Entre com nome e e-mail para liberar e salvar seus 200 créditos de teste.</p>
+            <div class="btn-row"><button class="btn" id="btnAuthAction">Entrar / Criar conta</button><button class="btn secondary" id="btnLogoutAction" style="display:none;">Sair</button></div>
+          </div>
+          <div class="sec-row"><h3>Status Real das Integrações</h3></div>
+          <div class="list-group" id="accServicesList"></div>
+        </div>
+        <div class="card subpanel" id="atab-providers"><strong>Provedores de IA</strong><div class="list-group" id="providersList" style="margin-top:12px;"></div></div>
+        <div class="subpanel" id="atab-plans">
+          <div class="card">
+            <strong>Planos &amp; Mercado Pago <span class="badge warn" id="mpBadgeState">Pendente</span></strong>
+            <div class="list-group" id="plansList" style="margin-top:12px;"></div>
+            <div class="alert warn" id="mpMsg">Carregando...</div>
+          </div>
+          <div class="card">
+            <strong>Bônus do plano <span class="badge warn">Bloqueado</span></strong>
+            <p style="font-size:13px;margin:8px 0;"><strong>E-book Alis AI para iniciantes: como criar vídeos, divulgar ofertas e começar como afiliado.</strong></p>
+            <div class="btn-row"><button class="btn secondary" id="btnEbookDl">Baixar bônus</button></div>
+            <div class="alert warn" id="ebookMsg">Liberado após pagamento aprovado pelo webhook.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button class="chat-fab" id="btnChatToggle">💬 Ajuda da Alis</button>
+    <div class="chat-drawer" id="chatDrawer">
+      <div class="chat-head"><span>Assistente Alis AI</span><button class="link-btn" id="btnChatClose" style="color:#fff;">✕</button></div>
+      <div class="chat-msgs" id="chatMsgs"><div class="cmsg bot">Oi! Eu sou a Alis. Tire suas dúvidas sobre como criar conteúdos, divulgar ofertas ou configurar suas contas!</div></div>
+      <form class="chat-form" id="chatForm"><input type="text" id="chatInput" placeholder="Pergunte algo para a Alis..." /><button type="submit" class="btn">Enviar</button></form>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="bnav-btn active" data-nav="home"><span>🏠</span><span>Início</span></button>
+      <button class="bnav-btn" data-nav="generate"><span>🎬</span><span>Gerar</span></button>
+      <button class="bnav-btn" data-nav="library"><span>📚</span><span>Biblioteca</span></button>
+      <button class="bnav-btn" data-nav="groups"><span>👥</span><span>Grupos</span></button>
+      <button class="bnav-btn" data-nav="account"><span>👤</span><span>Conta</span></button>
+    </nav>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
